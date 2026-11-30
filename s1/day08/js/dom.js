@@ -57,3 +57,4 @@ const cards2 = document.querySelector("#cards2");
 cards2.innerHTML = courses
     .map((c) => `<div class="card">${c.title} (${c.credit}학점</div>`)
     .join("");
+    
