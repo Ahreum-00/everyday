@@ -7,16 +7,23 @@ const state = {
 };
 
 const courseList = document.querySelector("#course-list");
+const total = document.querySelector("#total");
 
 function render(){
-    courseList.innerHTML = state.courses
-    .filter((c) => c.title.includes(state.keyword))
+  const shown = state.courses
+    .filter((c) => c.title.includes(state.keyword));
+    courseList.innerHTML = shown
     .map((c) => `<li>${c.code} ${c.title} (${c.credit}학점)
-    <button data-code="${c.code}">빼기</button>
+    <button data-code="${c.code}" data-title="${c.title}">빼기</button>
     </li>`)
     .join("");
-}
 
+     if (shown.length === 0) {
+    courseList.innerHTML = "<li>검색 결과가 없습니다</li>";
+      }
+    const sum = shown.reduce((acc, c) => acc + c.credit, 0);
+    total.textContent = `${shown.length}과목 · ${sum}학점`;
+}
 render();
 
 const courseForm = document.querySelector("#course-form");
@@ -25,7 +32,6 @@ const titleInput = document.querySelector("#title-input");
 const creditInput = document.querySelector("#credit-input");
 
 const message = document.querySelector("#message");
-
 
 courseForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -40,7 +46,21 @@ courseForm.addEventListener("submit", (e) => {
         return;
     }
 
+    if (credit < 1 || credit > 3) {
+    message.textContent = "학점은 1 ~ 3으로 입력하세요";
+    message.classList.add("error");
+    return;
+    }
+    
+    const same = state.courses.find((c)=> c.code === code);
+    if (same !== undefined) {
+        message.textContent ="이미 있는 과목 코드입니다";
+        message.classList.add("error");
+        return;
+    }
+
     message.textContent = "";
+    message.textContent = `${title} 과목을 추가했습니다`;
     message.classList.remove("error");
     
 
@@ -58,9 +78,14 @@ search.addEventListener("input", (e) => {
     render();
 });
 
+
 courseList.addEventListener("click", (e) => {
     const code = e.target.dataset.code;
     if (code === undefined) return;
     state.courses = state.courses.filter((c) => c.code !== code);
+
+    message.textContent = `${e.target.dataset.title} 삭제하였습니다`;
+
     render();
 });
+
