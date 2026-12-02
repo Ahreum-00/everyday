@@ -36,7 +36,6 @@ console.log(`선택: (${card.dataset.name})`);
 });
 
 
-
 const plusBtn = document.querySelector("#plus");
 const minusBtn = document.querySelector("#minus");
 const qtyPl = document.querySelector("#qty");
@@ -61,4 +60,23 @@ const size = document.querySelector("#size");
 size.addEventListener("change", () =>{
   sizeExtra = Number(size.value);
   updatePrice();
+});
+
+const orderBtn = document.querySelector("#order");
+const ord = document.createElement("button");
+    ord.textContent = "주문하기";
+    orderBtn.append(ord);
+
+
+const memoInput = document.querySelector("#memo");
+const memoText = document.querySelector("#memo-text");
+
+memoInput.addEventListener("input", (e) =>{
+    memoText.textContent = `요청: ${e.target.value}`
+});
+
+memoInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        console.log("요청 저장: " +e.target.value);
+    }
 });
