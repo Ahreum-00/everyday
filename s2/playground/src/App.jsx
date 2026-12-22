@@ -1,28 +1,23 @@
-import { useState, useEffect} from "react";
-import TitleCounter from "./day06/TitleCounter.jsx";
-import UserLoader from "./day06/UserLoader.jsx";
-import Countdown from "./day06/Countdown.jsx";
-import MemoBox from "./day06/MemoBox.jsx";
-import ReCall from "./day06/ReCall.jsx";
+import { useState, useEffect, useRef } from "react";
+import "./chat.css";
+import ChatBox from "./day07/ChatBox";
+import ClickGuard from "./day07/ClickGuard";
+import NameMemo from "./day07/NameMemo";
+import SearchBox from "./day07/SearchBox";
+
+
 
 function App() {
   console.log("App 그린다");
-  const [show, setShow] = useState(true);
-
   return (
     <div>
-      <TitleCounter />
-      <UserLoader />
-      <Countdown />
-      <button onClick={() => setShow((prev) => !prev)}>
-        카운트다운 끄기 · 켜기
-      </button>
-      {show && <Countdown />}      
-      <MemoBox />
-      <hr />
-      <ReCall />
+      <ChatBox />
+      <ClickGuard />
+      <NameMemo />
+      <SearchBox />
+      <ProfileForm />
     </div>
   );
 }
-
+ 
 export default App;
