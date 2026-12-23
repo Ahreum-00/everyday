@@ -1,21 +1,39 @@
-import { useState, useEffect, useRef } from "react";
-import "./chat.css";
-import ChatBox from "./day07/ChatBox";
-import ClickGuard from "./day07/ClickGuard";
-import NameMemo from "./day07/NameMemo";
-import SearchBox from "./day07/SearchBox";
+import { useState, useReducer } from "react";
+import PlanList from "./day08/PlanList";
+import PlanBoard from "./day08/PlanBoard";
+ 
+export const PLANS = [
+  {
+    id: 1,
+    content: "스터디",
+    time: "토요일 2시",
+    place: "도서관",
+    done: false,
+  },
+  {
+    id: 2,
+    content: "치과",
+    time: "수요일 5시",
+    place: "학교 앞",
+    done: true,
+  },
+  {
+    id: 3,
+    content: "영화 보기",
+    time: "일요일 7시",
+    place: "극장",
+    done: false,
+  },
+];
 
-
+export const EMPTY = { content: "", time: "", place: "" };
 
 function App() {
   console.log("App 그린다");
   return (
     <div>
-      <ChatBox />
-      <ClickGuard />
-      <NameMemo />
-      <SearchBox />
-      <ProfileForm />
+      <PlanList />
+      <PlanBoard />
     </div>
   );
 }
