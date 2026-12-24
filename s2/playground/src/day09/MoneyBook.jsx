@@ -17,7 +17,7 @@ function MoneyBook() {
     id: null, memo: "", amount: ""});
   const [message, setMessage] = useState("")
 
-  function handleSubmit(e){
+  function handleFormSubmit(e){
     e.preventDefault();
     if (!form.memo.trim()){ setMessage ("내용을 입력하세요"); return;}
 
@@ -90,7 +90,7 @@ function MoneyBook() {
         <RecordForm 
             form ={form}
             setForm={setForm}
-            handleSubmit={handleSubmit}
+            onFormSubmit={handleFormSubmit}
         />
           {message && <p>{message}</p>}
       <p>수입 {income}원 · 지출 {expense}원 · 남은 돈 {total}원</p>

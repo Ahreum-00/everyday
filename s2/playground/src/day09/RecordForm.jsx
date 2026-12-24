@@ -1,6 +1,6 @@
 import { CATEGORIES } from "../App";
 
-function RecordForm({form, setForm, handleSubmit}){
+function RecordForm({form, setForm, onFormSubmit}){
 
     function handleChange(e){
     const {name, value} = e.target;
@@ -8,7 +8,7 @@ function RecordForm({form, setForm, handleSubmit}){
   }
     return (
         <div>
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={onFormSubmit}>
             <select 
             name="kind"
             value={form.kind}
