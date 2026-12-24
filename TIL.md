@@ -28,5 +28,7 @@ day 26. React에 대해 서버 여는 경로와 컴포넌트를 어떻게 작성
 day 27. JSX의 규칙과 key를 이용해서 목록을 그리고 map 활용해 화면 그리는 것을 배움.
 day 28. Props로 구조분해를 통해 문법의 다양성을 배웠고 Children을 쓰는 위치와 방법에 대해 배움.
 day 29. React Hook 종류 중에 하나인 useState에 대해 배웠는데 컴포넌트에 초기값을 설정해 기억하게 해 값이 바뀔 때 마다 화면을 바꿔주는 친구고 또 prev라는 함수는 이전 값을 기억하고 사용할 수 있게 쓸 수 있는 것이다.
-day 30. 오늘도 React Hook 종류 인 useEffect를 배웠는데 이 함수는 화면 밖의 일을 시킬때 사용하는 것으로 특히 서버 요청, 타이머, localStorage에 저장할 때 주로 쓰인다는 걸 배웠다.
-day 31. useRef는 남기는 함수로 새로고침했을 때 남겨주고 useLocalStorage로 커스텀 훅으로 해서 조합하는 것, 디바운스로 칠때마다 찍히는게 아니라 작성 시 텀을 주는 함수로 오늘 배우는 시간이었다. 
+day 30. 전날 배운 useState로 폼 다루는 걸 했다. 입력칸, onChange,onSubmit,preventDefault 를 이용해서 서버에 동작하는걸 배웠다.
+day 31. 오늘도 React Hook 종류 인 useEffect를 배웠는데 이 함수는 화면 밖의 일을 시킬때 사용하는 것으로 특히 서버 요청, 타이머, localStorage에 저장할 때 주로 쓰인다는 걸 배웠다.
+day 32. useRef는 남기는 함수로 새로고침했을 때 남겨주고 useLocalStorage로 커스텀 훅으로 해서 조합하는 것, 디바운스로 칠때마다 찍히는게 아니라 작성 시 텀을 주는 함수로 오늘 배우는 시간이었다. 
+day 33. 오늘은 일정 수정하기와 useReducer 훅으로 액션, dispatch가 무엇인지 배웠다.

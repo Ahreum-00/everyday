@@ -1,18 +1,15 @@
 import { useState, useReducer } from "react";
-import PlanList from "./day08/PlanList";
-import PlanBoard from "./day08/PlanBoard";
-import ShoppingList from "./day08/ShoppingList";
+import MoneyBook from "./day09/MoneyBook";
 
-export const EMPTY = { content: "", time: "", place: "" };
+export const CATEGORIES = ["식비", "교통", "문화", "월급", "용돈"];
+
+
 
 function App() {
   console.log("App 그린다");
   return (
     <div>
-      <PlanList />
-      <PlanBoard />
-      <hr />
-      <ShoppingList />
+      <MoneyBook />
 
     </div>
   );
