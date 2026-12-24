@@ -1,5 +1,5 @@
 import { useState, useReducer } from "react";
-import { PLANS } from "../App";
+import { PLANS } from "./plans";
 import plansReducer from "./plansReducer";
 
   function PlanBoard() {
